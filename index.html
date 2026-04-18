@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cyber Threat Dashboard</title>
+
+  <!-- Leaflet CSS (REQUIRED) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* CRITICAL: map must have height */
+    #map {
+      height: 100vh;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- MODE INDICATOR -->
+<div id="modeIndicator">MODE: SIMULATED</div>
+
+<!-- TITLE -->
+<h2 id="title">Cyber Threat Monitor</h2>
+
+<!-- UI PANEL -->
+<div id="ui-panel">
+  <p>Threat Score: <span id="threatScore">0</span></p>
+  <p>Threat Level: <span id="threatLevel">LOW</span></p>
+
+  <div id="topAttackers"></div>
+
+  <!-- CONTROLS -->
+  <div id="controls">
+    <button onclick="setFilter('ALL')">All</button>
+    <button onclick="setFilter('DDoS')">DDoS</button>
+    <button onclick="setFilter('Malware')">Malware</button>
+    <button onclick="setFilter('Phishing')">Phishing</button>
+    <button onclick="toggleSimulation()">Pause</button>
+    <button onclick="toggleMode()">Mode: SIMULATED</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard">
+    <p>Total Attacks: <span id="attackCount">0</span></p>
+  </div>
+
+  <!-- CHART -->
+  <div id="chartContainer">
+    <canvas id="attackChart"></canvas>
+  </div>
+
+  <!-- COUNTRY STATS -->
+  <div id="countryStats"></div>
+
+  <!-- LOGS -->
+  <div id="logs"></div>
+</div>
+
+<!-- ALERT -->
+<div id="alertBox"></div>
+
+<!-- MAP -->
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<!-- Heatmap -->
+<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+<!-- Your Script -->
+<script src="script.js"></script>
+
+</body>
+</html>
